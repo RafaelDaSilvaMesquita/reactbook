@@ -1,12 +1,13 @@
-// src/App.jsx
-import React from "react";
-import Feed from "./components/Feed.jsx";
+import MessageBoard from "./components/MessageBoard";
 
-export default function App() {
+function App() {
   return (
-    <div style={{ background: "#f4f4f4", minHeight: "100vh", padding: "20px" }}>
-      <Feed />
+    <div>
+      <h1>ReactBook - Mur de messages</h1>
+      <MessageBoard />
     </div>
   );
 }
+
+export default App;
 
