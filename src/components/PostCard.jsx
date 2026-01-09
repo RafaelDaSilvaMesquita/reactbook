@@ -1,57 +1,57 @@
-// src/components/PostCard.jsx
-import React, { useState } from "react";
+import { useState } from "react";
+import CommentForm from "./CommentForm";
+import CommentList from "./CommentList";
 
-/**
- * PostCard
- * Props :
- *  - author: string (nom de l'auteur)
- *  - content: string (texte du post)
- *  - initialLikes: number (nombre de likes initial)
- */
 export default function PostCard({ author, content, initialLikes = 0 }) {
-  // useState pour gérer le nombre de likes local au composant
   const [likes, setLikes] = useState(initialLikes);
+  const [comments, setComments] = useState([]);
 
-  // Incrémente le nombre de likes en utilisant la forme fonctionnelle
+  // 👍 Likes
   const handleLike = () => {
-    // Utiliser la forme fonctionnelle garantit que l'on part de la valeur
-    // la plus récente de l'état (important en cas d'appels rapides / concurrents).
-    setLikes(prevLikes => prevLikes + 1);
+    setLikes(prev => prev + 1);
   };
 
-  // Remet l'état likes à la valeur initiale fournie via la prop
   const handleReset = () => {
     setLikes(initialLikes);
   };
 
+  // 💬 Commentaires
+  const addComment = (newComment) => {
+    setComments(prev => [...prev, newComment]);
+  };
+
+  const deleteComment = (indexToDelete) => {
+    setComments(prev =>
+      prev.filter((_, index) => index !== indexToDelete)
+    );
+  };
+
   return (
-    <article className="post-card" style={{
+    <article style={{
       border: "1px solid #ddd",
       borderRadius: 8,
       padding: 12,
-      marginBottom: 12,
+      marginBottom: 16,
       background: "white"
     }}>
-      <header>
-        <strong>{author}</strong>
-      </header>
+      <strong>{author}</strong>
+      <p>{content}</p>
 
-      <p style={{ margin: "8px 0" }}>{content}</p>
-
-      <div style={{ display: "flex", gap: 8, alignItems: "center" }}>
-        {/* Affiche le nombre de likes */}
+      <div style={{ display: "flex", gap: 8 }}>
         <span>Likes : {likes}</span>
-
-        {/* Bouton J'aime */}
-        <button onClick={handleLike} aria-label={`J'aime ${author}`}>
-          J’aime ♡
-        </button>
-
-        {/* Bouton Réinitialiser */}
-        <button onClick={handleReset}>
-          Réinitialiser
-        </button>
+        <button onClick={handleLike}>J’aime ♡</button>
+        <button onClick={handleReset}>Réinitialiser</button>
       </div>
+
+      <hr />
+
+      <h4>Commentaires ({comments.length})</h4>
+
+      <CommentForm onAddComment={addComment} />
+      <CommentList
+        comments={comments}
+        onDeleteComment={deleteComment}
+      />
     </article>
   );
 }
